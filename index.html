@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가상 아이돌 제작 (SEIRO) - A&R 포트폴리오</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2pdf.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            lime: '#D2FF28',     /* 힙한 아시드 라임 */
+                            charcoal: '#0B0C0E', /* 메인 어두운 배경 */
+                            card: '#141619',     /* 세련된 카드 배경 */
+                            accent: '#23262B',   /* 테두리 및 구분선 */
+                            cream: '#EBEBE5'     /* 따뜻한 텍스트 톤 */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Montserrat', sans-serif;
+            background-color: #0B0C0E;
+            color: #EBEBE5;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* LP 턴테이블 회전 모션 */
+        @keyframes vinyl-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-animation {
+            animation: vinyl-spin 12s linear infinite;
+        }
+        /* PDF 인쇄 및 변환 시 요소 잘림 방지 클래스 */
+        .pdf-avoid-break {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .pdf-page-break {
+            break-before: page;
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen pb-20 bg-brand-charcoal text-brand-cream">
+
+    <!-- 1. TOP NAVIGATION BAR (반응형 상단바 + PDF 저장 버튼) -->
+    <header class="sticky top-0 bg-brand-charcoal/95 backdrop-blur-md z-50 border-b border-brand-accent px-4 py-3 md:px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
+            <div class="flex items-center gap-2.5">
+                <span class="text-[10px] md:text-xs tracking-widest font-display font-black text-brand-lime bg-white/5 px-2.5 py-1 rounded">A&R PORTFOLIO</span>
+                <span class="text-xs md:text-sm font-bold text-white">가상 아이돌 제작 (SEIRO)</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline text-xs text-gray-400">
+                    기획자 : <span class="text-brand-lime font-bold">박원근</span>
+                </span>
+                <button id="pdf-btn" onclick="downloadDirectPDF()" class="inline-flex items-center gap-1.5 bg-brand-lime hover:bg-lime-300 text-black font-black text-[11px] md:text-xs px-3 py-1.5 rounded-lg transition-all shadow-md cursor-pointer">
+                    <i class="fa-solid fa-file-pdf"></i> PDF 저장
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN RESPONSIVE CONTAINER (PDF 캡처 대상 영역) -->
+    <main id="portfolio-capture" class="px-4 py-8 md:py-14 max-w-6xl mx-auto space-y-14 md:space-y-20 bg-brand-charcoal">
+
+        <!-- 2. COVER SECTION -->
+        <section class="pdf-avoid-break min-h-[55vh] flex flex-col md:flex-row items-center justify-between gap-10 pt-2">
+            <div class="w-full md:w-1/2 space-y-6 text-left">
+                <div class="inline-flex items-center gap-2 bg-brand-lime/10 border border-brand-lime/30 text-brand-lime px-3 py-1 rounded-full text-[10px] md:text-xs font-bold tracking-widest uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span> DEBUT PROJECT PROPOSAL
+                </div>
+                
+                <div class="space-y-2">
+                    <p class="text-sm md:text-base font-bold text-brand-lime tracking-wider">가상 아이돌 제작 프로젝트</p>
+                    <h1 class="text-6xl md:text-8xl font-display font-black tracking-tighter leading-none text-white">
+                        SEIRO
+                    </h1>
+                    <p class="text-xs md:text-sm text-gray-500 tracking-[0.3em] font-display font-bold uppercase">Urban Chill Escape Sound</p>
+                </div>
+
+                <p class="text-lg md:text-2xl font-light leading-relaxed text-brand-cream border-l-4 border-brand-lime pl-4">
+                    "자극의 소음을 지우고, 나만의 공간으로 도피하는 Urban Chill 사운드"
+                </p>
+
+                <!-- 기획자 상세 정보 프로필 블록 -->
+                <div class="grid grid-cols-2 gap-3 pt-4 max-w-md">
+                    <div class="bg-brand-card p-4 rounded-xl border border-white/10">
+                        <span class="block text-[9px] text-gray-500 uppercase tracking-wider mb-1">A&R STRATEGIST</span>
+                        <span class="font-bold text-white text-base">박원근 (Won Keun)</span>
+                    </div>
+                    <div class="bg-brand-card p-4 rounded-xl border border-white/10">
+                        <span class="block text-[9px] text-gray-500 uppercase tracking-wider mb-1">CORE TARGET</span>
+                        <span class="font-bold text-brand-lime text-base">2030 Music Listeners</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LP 그래픽 영역 -->
+            <div class="hidden md:flex w-full md:w-1/2 justify-center items-center relative">
+                <div class="w-76 h-76 bg-zinc-900 rounded-2xl p-6 border border-white/10 flex items-center justify-center shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-4 left-4 text-xs font-mono text-zinc-500">SEIRO SOUND DECK v1.0</div>
+                    <div class="w-60 h-60 bg-black rounded-full border-4 border-zinc-800 flex items-center justify-center relative shadow-lg vinyl-animation">
+                        <div class="absolute inset-4 rounded-full border border-zinc-800/60"></div>
+                        <div class="absolute inset-8 rounded-full border border-zinc-800/70"></div>
+                        <div class="absolute inset-12 rounded-full border border-zinc-800/80"></div>
+                        <div class="w-20 h-20 bg-brand-lime rounded-full flex items-center justify-center border-4 border-zinc-950">
+                            <span class="text-[9px] font-black text-black font-display tracking-widest">SEIRO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. MARKET INSIGHT SECTION -->
+        <section class="space-y-6">
+            <div class="pdf-avoid-break border-l-4 border-brand-lime pl-3 mb-4">
+                <span class="text-brand-lime font-display text-[10px] md:text-xs tracking-widest font-bold">01 / MARKET INSIGHT</span>
+                <h2 class="text-3xl md:text-4xl font-black text-white">기획 배경 & 시장 분석</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="pdf-avoid-break bg-brand-card p-6 rounded-2xl border border-red-500/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2.5 text-red-400 text-sm font-bold mb-4">
+                            <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                            <h3>현 시장의 Pain Point</h3>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            숏폼 마케팅 저격용의 단순하고 자극적인 훅(Hook) 송 범람, 대형 기획사 위주의 복잡하고 기괴해진 판타지 세계관의 난무. <br>
+                            <span class="text-white font-bold block mt-3">➔ 대중들의 '청각적 피로감' 최고조 달성.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pdf-avoid-break bg-brand-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2.5 text-brand-lime text-sm font-bold mb-4">
+                            <i class="fa-solid fa-users text-lg"></i>
+                            <h3>타겟 분석 (Targeting)</h3>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            K-POP 씬에서 가장 막강한 실물 음반 구매력이자, 24시간 실시간 차트 스트리밍 순위를 주도하고 지속할 수 있는 독보적 화력의 <span class="text-brand-lime font-bold">2030 감성 리스너</span>들을 직접 포지셔닝.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pdf-avoid-break bg-brand-card p-6 rounded-2xl border border-brand-lime/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2.5 text-brand-lime text-sm font-bold mb-4">
+                            <i class="fa-solid fa-compass text-lg"></i>
+                            <h3>블루오션 개척 (Concept)</h3>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            2000년대 초반 시부야케이·라운지 사운드의 아날로그 노스탤지어적 재해석. <br>
+                            <span class="text-white font-bold block mt-3">'뉴진스', 'f(x)'를 이어받는 가장 '세련되고 도회적인 이지리스닝' 선점.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ARTIST IDENTITY SECTION -->
+        <section class="pdf-avoid-break space-y-6 pt-4">
+            <div class="border-l-4 border-brand-lime pl-3 mb-4">
+                <span class="text-brand-lime font-display text-[10px] md:text-xs tracking-widest font-bold">02 / ARTIST IDENTITY</span>
+                <h2 class="text-3xl md:text-4xl font-black text-white">비주얼 & 무드보드</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-5 bg-brand-card p-7 rounded-2xl border border-white/10 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <span class="text-[10px] bg-brand-lime/10 text-brand-lime px-2.5 py-1 rounded font-bold uppercase tracking-wider">Concept Mood: Urban Chill</span>
+                        <h3 class="text-2xl font-bold text-white">퇴근길, 이어폰을 나눠 끼는 소녀들</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            인위적인 공상과학 세계관을 전면 걷어내고 하이퍼 리얼리즘으로 무장했습니다. <br>
+                            우연히 과거의 웰메이드 라운지 LP 명반을 발견하고 매료된 4인조 힙스터 멤버들의 지극히 내추럴한 일상 교감 스토리를 음악과 융합합니다.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-5 border-t border-brand-accent">
+                        <h4 class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Key Visual Objects</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-[#1C1E22] border border-white/10 text-white text-xs px-3 py-1.5 rounded-full"><i class="fa-solid fa-shoe-prints mr-1 text-brand-lime"></i> 아디다스 스니커즈</span>
+                            <span class="bg-[#1C1E22] border border-white/10 text-white text-xs px-3 py-1.5 rounded-full"><i class="fa-solid fa-headphones mr-1 text-brand-lime"></i> 빈티지 헤드폰</span>
+                            <span class="bg-[#1C1E22] border border-white/10 text-white text-xs px-3 py-1.5 rounded-full"><i class="fa-solid fa-compact-disc mr-1 text-brand-lime"></i> CD 플레이어</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-brand-card rounded-2xl border border-white/10 p-6 flex flex-col justify-between gap-4">
+                    <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold"><i class="fa-regular fa-image mr-1 text-brand-lime"></i> Visual Direction Board</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="h-44 rounded-xl bg-zinc-800/80 border border-white/10 flex flex-col items-center justify-center p-4 text-center">
+                            <i class="fa-solid fa-sun text-brand-lime text-3xl mb-2"></i>
+                            <p class="text-sm font-bold text-white">햇살이 스며드는 내추럴 룸</p>
+                            <p class="text-[11px] text-gray-400 mt-1">인스타 감성의 따뜻한 시티뷰 인테리어</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="h-44 rounded-xl bg-zinc-800/50 border border-white/10 flex flex-col items-center justify-center text-center p-2">
+                                <i class="fa-solid fa-headphones text-brand-lime text-2xl mb-1"></i>
+                                <p class="text-xs font-bold text-white">헤드폰 & 가방</p>
+                            </div>
+                            <div class="h-44 rounded-xl bg-zinc-800/50 border border-white/10 flex flex-col items-center justify-center text-center p-2">
+                                <i class="fa-solid fa-record-vinyl text-brand-lime text-2xl mb-1"></i>
+                                <p class="text-xs font-bold text-white">아날로그 CD 플레이어</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TRACKLIST SECTION -->
+        <section class="space-y-5 pt-4">
+            <div class="pdf-avoid-break border-l-4 border-brand-lime pl-3 mb-4 flex justify-between items-end">
+                <div>
+                    <span class="text-brand-lime font-display text-[10px] md:text-xs tracking-widest font-bold">03 / TRACKLIST</span>
+                    <h2 class="text-3xl md:text-4xl font-black text-white">미니 1집 트랙리스트</h2>
+                </div>
+                <div class="hidden md:block text-right">
+                    <span class="text-xs text-gray-400 block">SOUND QUALITY</span>
+                    <span class="text-xs text-brand-lime font-bold">하이엔드 믹싱 & 주파수 필터링(High-Cut)</span>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Track 01 -->
+                <div class="pdf-avoid-break bg-brand-card p-5 rounded-2xl border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-zinc-800 rounded-xl flex items-center justify-center font-display font-black text-brand-lime text-lg border border-white/10 shrink-0">01</div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[10px] bg-brand-lime/15 text-brand-lime px-2 py-0.5 rounded font-mono font-bold">INTRO</span>
+                                    <h4 class="text-base font-bold text-white">긴 밤의 방 (Our Large Room)</h4>
+                                </div>
+                                <p class="text-[11px] text-gray-400 mt-1">장르: 앰비언트 라운지 / 드림 팝</p>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Reference Listening (클릭 시 청음)</p>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="https://www.youtube.com/results?search_query=dress+Lafic+긴+밤으로+큰+집을+지어" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/30 font-medium">
+                                    <i class="fab fa-youtube"></i> 멜로디: dress, Lafic - 긴 밤으로 큰 집을 지어
+                                </a>
+                                <a href="https://www.youtube.com/results?search_query=dress+sogumm+Honey+bee" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/30 font-medium">
+                                    <i class="fab fa-youtube"></i> 질감: dress, sogumm - Honey bee
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black/40 p-4 rounded-xl lg:w-1/2 border border-white/10">
+                        <span class="text-[10px] text-brand-lime font-bold uppercase tracking-wider block mb-1">A&R Directing Point</span>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            <strong class="text-white">dress 특유의 깊고 몽환적인 공간감(Acoustic Space) 설계</strong>. 넓게 배치된 보컬 스테레오 레이어와 서브 베이스 위로 파도처럼 일렁이는 리버브 필터 스윕을 사용하여, 이어폰을 꽂는 순간 도심의 소음을 등지고 우리만의 비밀스러운 새벽 방(Room)으로 빠져들게 만드는 독보적 인트로 곡.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Track 02 (TITLE) -->
+                <div class="pdf-avoid-break bg-brand-card p-6 rounded-2xl border-2 border-brand-lime/50 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-brand-lime text-black rounded-xl flex items-center justify-center font-display font-black text-xl shrink-0">02</div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[10px] bg-brand-lime text-black px-2 py-0.5 rounded font-mono font-black">TITLE</span>
+                                    <h4 class="text-lg font-black text-white">Urban Escape</h4>
+                                </div>
+                                <p class="text-[11px] text-gray-300 mt-1">장르: 시부야케이 / 칠 하우스</p>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Reference Listening (클릭 시 청음)</p>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="https://www.youtube.com/results?search_query=클래지콰이+Sweety" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/25 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/40 font-medium">
+                                    <i class="fab fa-youtube"></i> 멜로디: 클래지콰이 'Sweety'
+                                </a>
+                                <a href="https://www.youtube.com/results?search_query=뉴진스+Ditto" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/25 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/40 font-medium">
+                                    <i class="fab fa-youtube"></i> 멜로디: 뉴진스 'Ditto'
+                                </a>
+                                <a href="https://www.youtube.com/results?search_query=SG+Lewis+Chemicals" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/25 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/40 font-medium">
+                                    <i class="fab fa-youtube"></i> 질감: SG Lewis 'Chemicals'
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded-xl lg:w-1/2 border border-brand-lime/30">
+                        <span class="text-[10px] text-brand-lime font-bold uppercase tracking-wider block mb-1">A&R Directing Point</span>
+                        <p class="text-xs text-brand-cream leading-relaxed">보컬 가창의 기교와 고음을 배제한 감성적이고 이지적인 음색. 이어폰을 귀에 꽂는 순간 나른한 퇴근길의 삭막한 만원 지하철이 프라이빗한 프리미엄 바(Bar)로 가상 전환되는 압도적인 스테레오 공간감 제공.</p>
+                    </div>
+                </div>
+
+                <!-- Track 03 -->
+                <div class="pdf-avoid-break bg-brand-card p-5 rounded-2xl border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-zinc-800 rounded-xl flex items-center justify-center font-display font-black text-brand-lime text-lg border border-white/10 shrink-0">03</div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[10px] bg-zinc-800 text-gray-200 px-2 py-0.5 rounded font-mono">SUB TITLE</span>
+                                    <h4 class="text-base font-bold text-white">오후의 멜로소다</h4>
+                                </div>
+                                <p class="text-[11px] text-gray-400 mt-1">장르: 어반 팝 라운지</p>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Reference Listening (클릭 시 청음)</p>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="https://www.youtube.com/results?search_query=허밍어반스테레오+Salad+Days" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/30 font-medium">
+                                    <i class="fab fa-youtube"></i> 멜로디: 허밍어반스테레오 'Salad Days'
+                                </a>
+                                <a href="https://www.youtube.com/results?search_query=CHEEZE+치즈+좋아해" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/30 font-medium">
+                                    <i class="fab fa-youtube"></i> 멜로디: CHEEZE (치즈)
+                                </a>
+                                <a href="https://www.youtube.com/results?search_query=Kaytranada+10%25" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/30 font-medium">
+                                    <i class="fab fa-youtube"></i> 질감: Kaytranada '10%'
+                                </a>
+                                <a href="https://www.youtube.com/results?search_query=SUMIN+수민+Bee" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/30 font-medium">
+                                    <i class="fab fa-youtube"></i> 질감: SUMIN (수민) 'Bee'
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black/40 p-4 rounded-xl lg:w-1/2 border border-white/10">
+                        <span class="text-[10px] text-brand-lime font-bold uppercase tracking-wider block mb-1">A&R Directing Point</span>
+                        <p class="text-xs text-gray-300 leading-relaxed">나른한 햇살과 어반 시티 감성의 청량함이 공존하는 트랙. 글로벌 감각의 독특한 비트 엇박 위에 편하게 얹히는 탑라인 웰메이드 트랙.</p>
+                    </div>
+                </div>
+
+                <!-- Track 04 -->
+                <div class="pdf-avoid-break bg-brand-card p-5 rounded-2xl border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-zinc-800 rounded-xl flex items-center justify-center font-display font-black text-brand-lime text-lg border border-white/10 shrink-0">04</div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[10px] bg-zinc-800 text-gray-200 px-2 py-0.5 rounded font-mono">B-SIDE</span>
+                                    <h4 class="text-base font-bold text-white">4:00 AM</h4>
+                                </div>
+                                <p class="text-[11px] text-gray-400 mt-1">장르: 딥 하우스</p>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Reference Listening (클릭 시 청음)</p>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="https://www.youtube.com/results?search_query=f%28x%29+4+Walls" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/30 font-medium">
+                                    <i class="fab fa-youtube"></i> 멜로디: f(x) '4 Walls'
+                                </a>
+                                <a href="https://www.youtube.com/results?search_query=하우스룰즈+Do+It" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/30 font-medium">
+                                    <i class="fab fa-youtube"></i> 멜로디: 하우스룰즈 'Do It'
+                                </a>
+                                <a href="https://www.youtube.com/results?search_query=Disclosure+Moonlight" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/30 font-medium">
+                                    <i class="fab fa-youtube"></i> 질감: Disclosure 'Moonlight'
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black/40 p-4 rounded-xl lg:w-1/2 border border-white/10">
+                        <span class="text-[10px] text-brand-lime font-bold uppercase tracking-wider block mb-1">A&R Directing Point</span>
+                        <p class="text-xs text-gray-300 leading-relaxed">위스퍼 가창(속삭임)과 귓가를 때리는 딥 하우스 비트의 강력한 융합. 세이로 멤버들의 딥한 보이스 정체성을 드러내는 트랙.</p>
+                    </div>
+                </div>
+
+                <!-- Track 05 -->
+                <div class="pdf-avoid-break bg-brand-card p-5 rounded-2xl border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-zinc-800 rounded-xl flex items-center justify-center font-display font-black text-brand-lime text-lg border border-white/10 shrink-0">05</div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[10px] bg-zinc-800 text-gray-200 px-2 py-0.5 rounded font-mono">OUTRO</span>
+                                    <h4 class="text-base font-bold text-white">그림자 미행 (Shadow Room)</h4>
+                                </div>
+                                <p class="text-[11px] text-gray-400 mt-1">장르: 드림 팝 / 애시드 라운지</p>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Reference Listening (클릭 시 청음)</p>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="https://www.youtube.com/results?search_query=fx+Shadow+미행" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1.5 rounded-lg border border-red-500/30 font-medium">
+                                    <i class="fab fa-youtube"></i> 멜로디&질감: f(x) - Shadow (미행)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black/40 p-4 rounded-xl lg:w-1/2 border border-white/10">
+                        <span class="text-[10px] text-brand-lime font-bold uppercase tracking-wider block mb-1">A&R Directing Point</span>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            독특하고 나른하게 맴도는 오르골 피치와 정교한 신스 벨(Synth Bell) 사운드의 장치적 설계. 현실 도피가 완전히 종료되는 순간, 귓가에 조용히 미행하듯 속삭이며 멀어지는 딜레이 보컬 아웃트로 찹핑을 기획해 <strong class="text-white">한 편의 환상적인 백일몽을 꾼 듯한 동화적이고 아련한 복고풍 여운</strong>을 극대화하며 음반을 마감함.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ALBUM SPEC & TIMELINE SECTION -->
+        <section class="pdf-avoid-break space-y-6 pt-4">
+            <div class="border-l-4 border-brand-lime pl-3 mb-4">
+                <span class="text-brand-lime font-display text-[10px] md:text-xs tracking-widest font-bold">04 / PRODUCTION SPEC & TIMELINE</span>
+                <h2 class="text-3xl md:text-4xl font-black text-white">앨범 스펙 & 제작 타임라인</h2>
+                <p class="text-xs text-gray-400 mt-1">A&R의 핵심 직무 역량인 일정 관리(PM) 및 피지컬 음반 소장 가치 설계 제안</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-5 bg-brand-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between space-y-5">
+                    <div>
+                        <span class="text-[9px] bg-brand-lime text-black px-2 py-0.5 rounded font-black tracking-widest uppercase inline-block mb-3">PHYSICAL SPEC</span>
+                        <h3 class="text-xl font-bold text-white">아날로그 노스탤지어 패키지</h3>
+                        <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+                            세이로의 음반은 소유하는 행위 자체만으로 힙스터 감성을 충족시켜야 합니다. 일반 앨범 형식을 벗어나 감각적인 레트로 소품 형태를 채택합니다.
+                        </p>
+                        
+                        <div class="space-y-3 mt-4">
+                            <div class="flex gap-3 bg-black/50 p-3 rounded-xl border border-white/10">
+                                <div class="text-brand-lime mt-0.5"><i class="fa-solid fa-compact-disc"></i></div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">8cm 미니 CD 스펙 (3-inch CD)</h4>
+                                    <p class="text-[10px] text-gray-400 mt-0.5">2000년대 초 일본 시부야케이 씬의 상징인 미니 CD 레이아웃 채택.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 bg-black/50 p-3 rounded-xl border border-white/10">
+                                <div class="text-brand-lime mt-0.5"><i class="fa-solid fa-ticket"></i></div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">NFC 카세트테이프 카드 패키지</h4>
+                                    <p class="text-[10px] text-gray-400 mt-0.5">실물 스마트 카드로 카세트 형태 케이스 제공, 스마트폰 접촉 시 자동 음원 재생.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 bg-black/50 p-3 rounded-xl border border-white/10">
+                                <div class="text-brand-lime mt-0.5"><i class="fa-solid fa-camera"></i></div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">인스턴트 필름(Zine) 가사집</h4>
+                                    <p class="text-[10px] text-gray-400 mt-0.5">폴라로이드 질감의 사진과 인디 독립잡지 형태의 감각적인 무선 제본 가사 북클릿.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-brand-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[9px] bg-white/10 text-brand-lime px-2 py-0.5 rounded font-bold uppercase tracking-wider inline-block mb-3">A&R WORK TIMELINE</span>
+                        <h3 class="text-xl font-bold text-white">데모 수급부터 발매까지 (D-180 스케줄러)</h3>
+                        
+                        <div class="space-y-3 mt-4">
+                            <div class="flex items-start gap-4 pb-3 border-b border-white/10">
+                                <span class="text-xs font-display font-black text-brand-lime bg-white/5 px-2 py-1 rounded w-16 text-center shrink-0">D-180</span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">곡 수집 및 데모 피칭 가이드 발송</h4>
+                                    <p class="text-[10px] text-gray-400 mt-0.5">메인 프로듀서(dress, 250 등) 리드 시트 조율. 드레스 특유의 몽환적 '공간감' 설계를 위한 디렉션 전송.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 pb-3 border-b border-white/10">
+                                <span class="text-xs font-display font-black text-brand-lime bg-white/5 px-2 py-1 rounded w-16 text-center shrink-0">D-120</span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">곡 최종 확정 및 트랙 편곡 조율</h4>
+                                    <p class="text-[10px] text-gray-400 mt-0.5">300곡 이상 데모 중 최종 5곡 선정. dress의 인트로 편곡 및 아웃트로(f(x) Shadow 스타일의 오르골/벨 악기 편곡 매칭) 최종 기획 컨펌.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 pb-3 border-b border-white/10">
+                                <span class="text-xs font-display font-black text-brand-lime bg-white/5 px-2 py-1 rounded w-16 text-center shrink-0">D-90</span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">레코딩 세션 & 보컬 디렉션</h4>
+                                    <p class="text-[10px] text-gray-400 mt-0.5">멤버별 고음 최소화 파트 배정, 가녹음 및 본녹음 세션 진행. 인디 사운드 디자이너들의 질감 소스 트랙 레이어 피드백 조율.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 pb-3 border-b border-white/10">
+                                <span class="text-xs font-display font-black text-brand-lime bg-white/5 px-2 py-1 rounded w-16 text-center shrink-0">D-60</span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">믹싱 & 마스터링 및 디자인 컨펌</h4>
+                                    <p class="text-[10px] text-gray-400 mt-0.5">전 트랙 하이컷(High-Cut) 부드러운 사운드 마스터링 의뢰. 3인치 CD 및 테이프 패키징 비주얼 디자인 최종 확정.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="text-xs font-display font-black text-brand-lime bg-white/5 px-2 py-1 rounded w-16 text-center shrink-0">D-30</span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">음원 유통 심의 및 피지컬 최종 발주</h4>
+                                    <p class="text-[10px] text-gray-400 mt-0.5">메타데이터 최종 인코딩 및 음원사 전달. 해외 샘플링 곡 존재 시 사전 샘플 클리어런스(Sample Clearance) 검수 완료.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. PRODUCTION STRATEGY -->
+        <section class="pdf-avoid-break space-y-6 pt-4">
+            <div class="border-l-4 border-brand-lime pl-3 mb-4">
+                <span class="text-brand-lime font-display text-[10px] md:text-xs tracking-widest font-bold">05 / CREATIVE ALLIANCE</span>
+                <h2 class="text-3xl md:text-4xl font-black text-white">프로덕션 & 사운드 매칭</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-brand-card p-7 rounded-2xl border border-white/10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs text-brand-lime font-mono tracking-widest uppercase block mb-3">Composer Line-up</span>
+                        <h3 class="text-2xl font-bold text-white">시대를 점령한 거장들과 현역 힙스터 매칭</h3>
+                        
+                        <div class="space-y-4 mt-5">
+                            <div class="flex items-center gap-4 bg-black/50 p-4 rounded-xl border border-white/10">
+                                <div class="text-brand-lime font-display font-black text-sm">A</div>
+                                <div>
+                                    <p class="text-sm font-bold text-white">dress (K-POP 감성 대가) X 250 (NewJeans 'Ditto' 프로듀서)</p>
+                                    <p class="text-xs text-gray-400 mt-0.5">서브컬처 로파이 질감과 트렌디한 이지리스닝 공식의 화학적 융합.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 bg-black/50 p-4 rounded-xl border border-white/10">
+                                <div class="text-brand-lime font-display font-black text-sm">B</div>
+                                <div>
+                                    <p class="text-sm font-bold text-white">허밍어반스테레오 (시부야케이 개척자) X DJ Clazzi (클래지콰이)</p>
+                                    <p class="text-xs text-gray-400 mt-0.5">라운지 음악의 정점이었던 오리지널 장인들의 트랙 빌딩 참여.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card p-7 rounded-2xl border-brand-lime/40 border-2 flex flex-col justify-between space-y-5">
+                    <div>
+                        <span class="text-xs text-brand-lime font-mono tracking-widest uppercase block mb-3">Sound Design Curating</span>
+                        <h3 class="text-2xl font-bold text-white">사운드 텍스처용 '서브 프로듀서' 발굴 매칭</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed mt-3">
+                            대형 해외 퍼블리싱 사의 획일화되고 값비싼 팝 데모에 전적으로 의존하는 관행에서 탈피합니다. <br>
+                            거장들이 설계한 트랙의 <strong class="text-white">'아날로그 Lo-Fi 질감과 몽환적인 톤앤매너'를 가장 예리하게 표현할 수 있는 사운드클라우드/인디 씬의 국내외 서브 프로듀서 및 사운드 디자이너들</strong>을 직접 디깅(Scouting)하여 매칭합니다.
+                        </p>
+                        <p class="text-sm text-gray-300 leading-relaxed mt-3">
+                            이를 통해 대중적인 탑라인 위에 언더그라운드 특유의 독자적인 노이즈 사운드 소스를 덧입혀, <strong class="text-white">세이로만의 시그니처 텍스처를 획득함과 동시에 제작 예산의 균형과 기획의 오리지널리티를 동시에 극대화</strong>합니다.
+                        </p>
+                    </div>
+                    <div class="bg-black/50 p-4 rounded-xl border border-brand-lime/20">
+                        <span class="text-[10px] text-brand-lime font-bold uppercase block tracking-wider">A&R Budget & Sound Policy</span>
+                        <p class="text-xs text-brand-cream mt-1 font-semibold">"인디 침실 음악가(Bedroom Producer) 발굴 ➔ 거장 트랙 레이어 믹싱 ➔ 독점적 질감 확보"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. MARKETING & EXPERIENCE SECTION -->
+        <section class="pdf-avoid-break space-y-6 pt-4">
+            <div class="border-l-4 border-brand-lime pl-3 mb-4">
+                <span class="text-brand-lime font-display text-[10px] md:text-xs tracking-widest font-bold">06 / MARKETING ACTION</span>
+                <h2 class="text-3xl md:text-4xl font-black text-white">마케팅 & 공간 브랜딩</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-brand-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-[10px] bg-brand-lime text-black px-2 py-0.5 rounded font-black tracking-widest uppercase inline-block">PR VALUE</span>
+                        <h3 class="text-lg font-bold text-white">언론 보도자료 헤드라인 선점</h3>
+                        <p class="text-sm text-brand-cream font-bold leading-snug">
+                            "DJ 클래지부터 250까지"... 신인 걸그룹 '세이로', 라운지·하우스 거장들과 역대급 올스타전 예고
+                        </p>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            ➔ <strong class="text-white">기획 효과:</strong> 실물 거장들의 대거 동시 참여라는 확실한 명분과 뉴스 파워를 제작하여 거액의 마케팅 자금 없이도 평론가와 매니아들 사이의 신뢰도 높은 바이럴을 선점.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card p-6 rounded-2xl border border-brand-lime/40 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] bg-brand-lime/15 text-brand-lime px-2 py-0.5 rounded font-bold uppercase">Day-Rave Live Session</span>
+                            <span class="text-[9px] bg-brand-lime text-black font-black px-2 py-0.5 rounded">CORE INNOVATION</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">주말 오전 '아침 데이레이브'</h3>
+                        
+                        <div class="bg-black/50 p-3 rounded-lg space-y-2 border border-white/10">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-[10px] text-brand-lime font-bold font-display"><i class="fa-solid fa-chart-line"></i> TREND MATCH</p>
+                                <a href="https://www.youtube.com/results?search_query=모닝레이브" target="_blank" class="inline-flex items-center gap-1 text-[10px] bg-red-600/30 hover:bg-red-600 text-red-300 hover:text-white transition-all px-2.5 py-1 rounded-full font-bold">
+                                    <i class="fab fa-youtube"></i> 모닝레이브 자료 검색
+                                </a>
+                            </div>
+                            <p class="text-[11px] text-gray-300 leading-relaxed">
+                                글로벌 힙스터 사이의 <span class="text-white font-bold">‘소버 레이빙(Sober Raving)’</span> 문화 도입. 세이로의 맑고 몽환적인 시부야케이·라운지 하우스 그루브는 어둠보단 <span class="text-brand-lime font-semibold">자연광 스튜디오 무대</span>에서 최고의 비주얼&라이브 가창력을 온전히 입증합니다.
+                            </p>
+                        </div>
+                        
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            성수동 창고 스튜디오 채광 아래, 맑고 편안한 라이브 세팅으로 '건강하고 세련된 힙스터' 이미지를 직관적으로 증명. 10대 팬들까지 안전하게 흡수.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-[10px] bg-white/10 text-brand-lime px-2 py-0.5 rounded font-bold uppercase inline-block">OFFLINE EXPERIENCE</span>
+                        <h3 class="text-lg font-bold text-white">성수 팝업: '소음 제로 청음샵'</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            성수동의 가장 감각적인 하이엔드 <strong class="text-white">'감성 청음샵 및 오디오 라운지 카페'</strong>와의 독점 컬래버레이션 팝업을 기획합니다. <br>
+                            팝업 스페이스 입장 시 스마트폰을 투명 라커에 반납해야만 청음존 청취 자격을 부여합니다.
+                        </p>
+                        <div class="bg-black/50 p-3 rounded-lg border border-white/10">
+                            <p class="text-[10px] text-brand-lime font-bold"><i class="fa-solid fa-mobile-screen-button"></i> 완벽한 아날로그 사운드 디톡스</p>
+                            <p class="text-[11px] text-gray-300 mt-0.5">매장의 하이엔드 아날로그 앰프, 명품 진공관 헤드폰, CD 플레이어를 활용해 세이로의 전곡을 노이즈 없이 최상의 음질로 감상합니다. 스마트폰 소음이 단절된 아날로그 오아시스 공간을 온몸으로 직접 체감하게 하는 경험 브랜딩 전략입니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CONCLUSION SECTION -->
+        <section class="pdf-avoid-break text-center py-10 md:py-16 space-y-5 max-w-2xl mx-auto">
+            <span class="text-brand-lime text-xs tracking-[0.5em] font-display font-bold uppercase">CONCLUSION & CONTACT</span>
+            <h2 class="text-5xl md:text-7xl font-display font-black text-white tracking-tighter">WE ARE SEIRO</h2>
+            <p class="text-sm md:text-base text-gray-300 leading-relaxed">
+                시끄러운 소음과 난해함이 과포화된 현재 K-POP 시장에서, 리스너들이 언제나 도망쳐 안식을 찾을 수 있는 완벽한 청각적 오아시스 공간을 디자인하겠습니다.
+            </p>
+            
+            <div class="pt-4">
+                <div class="bg-brand-card p-5 rounded-2xl border border-white/10 inline-block text-left min-w-[280px]">
+                    <span class="block text-[9px] text-gray-400 uppercase tracking-widest mb-1">A&R PORTFOLIO APPLICANT</span>
+                    <span class="font-bold text-white text-base md:text-lg">박원근 (Won Keun Park)</span>
+                    <a href="mailto:1keun4881@naver.com" class="block text-xs text-brand-lime mt-1 font-mono">1keun4881@naver.com</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER NAV INDICATOR -->
+    <footer class="fixed bottom-0 left-0 w-full bg-brand-charcoal/95 backdrop-blur-md border-t border-brand-accent py-3 px-4 md:px-8 z-40 text-xs">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-zinc-400">
+            <span class="text-[10px] md:text-xs">가상 아이돌 제작 (SEIRO) - A&R PORTFOLIO</span>
+            <span class="text-brand-lime font-bold font-display tracking-wider text-[10px] md:text-xs">박원근 (1keun4881@naver.com)</span>
+        </div>
+    </footer>
+
+    <!-- 깔끔한 페이지 자름 방지 + 유튜브 하이퍼링크 보존 PDF 생성 스크립트 -->
+    <script>
+        function downloadDirectPDF() {
+            const btn = document.getElementById('pdf-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 조판 및 생성 중...';
+            btn.disabled = true;
+
+            const element = document.getElementById('portfolio-capture');
+            const opt = {
+                margin:       [12, 10, 12, 10],
+                filename:     'A&R_포트폴리오_박원근_가상아이돌제작(SEIRO).pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, backgroundColor: '#0B0C0E', useCORS: true, logging: false },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['css', 'legacy'], avoid: ['.pdf-avoid-break'] },
+                enableLinks:  true
+            };
+
+            html2pdf().set(opt).from(element).toPdf().get('pdf').then(function (pdf) {
+                const totalPages = pdf.internal.getNumberOfPages();
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                const marginX = 10;
+                const marginY = 12;
+                const usableWidth = pageWidth - (marginX * 2);
+                const usableHeight = pageHeight - (marginY * 2);
+
+                const containerRect = element.getBoundingClientRect();
+                const scaleFactor = usableWidth / containerRect.width;
+
+                // 모든 유튜브 및 외부 링크 버튼을 찾아 PDF 페이지 내 정확한 좌표에 클릭 링크 삽입
+                const links = element.querySelectorAll('a[href]');
+                links.forEach(link => {
+                    const rect = link.getBoundingClientRect();
+                    const relX = (rect.left - containerRect.left) * scaleFactor;
+                    const relY = (rect.top - containerRect.top) * scaleFactor;
+                    const w = rect.width * scaleFactor;
+                    const h = rect.height * scaleFactor;
+
+                    const pageNum = Math.floor(relY / usableHeight) + 1;
+                    const yOnPage = (relY % usableHeight) + marginY;
+
+                    if (pageNum <= totalPages) {
+                        pdf.setPage(pageNum);
+                        pdf.link(marginX + relX, yOnPage, w, h, { url: link.href });
+                    }
+                });
+            }).save().then(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }).catch(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
